@@ -1,0 +1,184 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Footer from '../components/Footer.astro';
+
+const projects = [
+  {
+    title: 'Project One',
+    description: 'A brief description of a cool project you worked on. Integrating modern tech stack.',
+  },
+  {
+    title: 'Project Two',
+    description: 'Another amazing project showcasing your skills in development and design.',
+  },
+  {
+    title: 'Project Three',
+    description: 'Solving real-world problems with code. Efficient and scalable solutions.',
+  },
+];
+---
+
+<Layout title="Genge | Developer">
+  <Header />
+
+  <main>
+    <Hero />
+
+    <section id="about" class="section scroll-reveal">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>I am a passionate developer focused on creating clean, efficient, and user-centric solutions.
+           With a love for modern web technologies, I strive to build applications that not only function
+           well but also look exceptional.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section scroll-reveal">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        {projects.map((project) => (
+          <ProjectCard title={project.title} description={project.description} />
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" class="section scroll-reveal">
+      <h2>Connect</h2>
+      <p>Interested in working together? Let's talk.</p>
+      <div class="social-links">
+        <a href="https://github.com/guaxinin101" target="_blank" rel="noopener noreferrer" class="social-link">GitHub</a>
+        <a href="mailto:ggpatrol@gmail.com" class="social-link">Email</a>
+        <a href="#" class="social-link">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Scroll reveal animation
+  const revealElements = document.querySelectorAll('.scroll-reveal');
+
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    const elementVisible = 150;
+
+    revealElements.forEach((element) => {
+      const elementTop = element.getBoundingClientRect().top;
+
+      if (elementTop < windowHeight - elementVisible) {
+        element.classList.add('visible');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', revealOnScroll);
+  revealOnScroll();
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const href = this.getAttribute('href');
+      if (href) {
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .section {
+    padding: 6rem 0;
+  }
+
+  .section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+  }
+
+  .card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .social-link {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    position: relative;
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .social-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .social-link:hover {
+    color: var(--accent);
+  }
+
+  .social-link:hover::after {
+    width: 100%;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+
+  .scroll-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

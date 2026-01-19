@@ -1,0 +1,26 @@
+# Astro
+dist/
+.astro/
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+/.claude
+
+# OpenSpec
+/openspec
+
+AGENTS.md
+CLAUDE.md

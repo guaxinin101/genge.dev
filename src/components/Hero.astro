@@ -1,0 +1,96 @@
+---
+interface Props {
+  name?: string;
+  subtitle?: string;
+}
+
+const { name = 'Genge', subtitle = 'Building digital experiences.' } = Astro.props;
+---
+
+<section id="hero" class="hero fade-in-up">
+    <h1>Hello, I'm <span class="highlight">{name}</span>.</h1>
+    <p class="subtitle">{subtitle}</p>
+    <div class="cta-container">
+        <a href="#contact" class="btn primary">Get in touch</a>
+        <a href="#projects" class="btn secondary">View work</a>
+    </div>
+</section>
+
+<style>
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 0;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.highlight {
+    color: var(--accent);
+    background: linear-gradient(120deg, var(--accent), #2cb67d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+.cta-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: #fffffe;
+    border: 2px solid var(--accent);
+}
+
+.btn.primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(127, 90, 240, 0.4);
+}
+
+.btn.secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--card-bg);
+}
+
+.btn.secondary:hover {
+    border-color: var(--text-secondary);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+}
+</style>
