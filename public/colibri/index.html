@@ -1,36 +1,134 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colibri | Geração Ge</title>
-<link rel="canonical" href="https://colibri.genge.dev/">
-<style>
-#pagina-colibri {background:light-dark(#faf9f4,#202724);color:light-dark(#20392d,#ebf4e9);font:16px/1.5 system-ui;border-radius:12px;overflow:hidden}
-#pagina-colibri header,#pagina-colibri article {padding:16px clamp(16px,5%,48px)}
-#pagina-colibri header {background:#234a39;color:#f7f9ef}
-#pagina-colibri h1 {font:500 34px Georgia,serif;margin:6px 0}
-#pagina-colibri p {margin:8px 0 14px}
-#pagina-colibri .download {background:#28533e;color:#fff;padding:11px 16px;display:inline-block;text-decoration:none;border:0;border-radius:6px;font:inherit;cursor:pointer}
-#pagina-colibri details {border-top:1px solid light-dark(#c9d3c9,#536359);padding:10px 0}
-#pagina-colibri summary {font-weight:600;cursor:pointer}
-body {margin:0;background:light-dark(#faf9f4,#202724);color-scheme:light dark}
-#pagina-colibri article {max-width:48rem;margin:0 auto}
-#pagina-colibri summary {padding:4px 0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o Colibri, baixe o aplicativo para Android e registre as visitas das aves com a câmera do celular.">
+  <title>Colibri | Gen Ge</title>
+  <link rel="canonical" href="https://colibri.genge.dev/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182e24;
+      --green: #204d39;
+      --line: #bdcabe;
+      background: #f7f9f2;
+      color: var(--ink);
+      font: 100%/1.55 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body, figure, h1, h2, p { margin: 0; }
+    header, main, footer { width: min(91%, 75rem); margin-inline: auto; }
+    header, nav, .links, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    header, footer { justify-content: space-between; padding-block: 1.2rem; }
+    header { border-bottom: 1px solid var(--line); }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid #ad632b; outline-offset: 4px; }
+    .brand { font-size: 1.4rem; font-weight: 700; letter-spacing: -.055em; text-decoration: none; }
+    .brand span { color: #6a806d; margin: 0 .4rem; font-weight: 400; }
+    nav a { font-size: .95rem; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; margin-block: 2rem 3rem; background: #14382d; color: #f6f9ec; border-radius: .5rem; overflow: hidden; }
+    .intro { align-self: center; padding: clamp(1.5rem, 5vw, 4.8rem); }
+    .eyebrow { color: #526e59; font: 600 .88rem/1.5 ui-monospace, monospace; }
+    .intro .eyebrow { color: #c8ddb7; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.03; letter-spacing: -.05em; }
+    h1 { font-size: clamp(4.2rem, 8vw, 7.4rem); margin: .4rem 0 1.4rem; }
+    .lead { max-width: 34ch; font-size: clamp(1.18rem, 2vw, 1.55rem); line-height: 1.4; }
+    .links { margin: 1.9rem 0 1rem; gap: 1rem; }
+    .download { padding: .8rem 1.1rem; background: #dfedb9; color: #173526; font-weight: 650; border-radius: .3rem; text-decoration: none; }
+    .note { font-size: .94rem; color: #d5e1d6; max-width: 40ch; }
+    figure { position: relative; min-height: 24rem; }
+    figure img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    figcaption { position: absolute; bottom: 1rem; right: 1rem; padding: .3rem .65rem; background: #163328e8; border-radius: .2rem; font: italic 1rem Georgia, serif; }
+    .guide { display: grid; grid-template-columns: 1fr 1.55fr; gap: 6%; padding-block: 1rem 4rem; }
+    h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: .6rem 0 1rem; }
+    .guide-intro p:last-child { max-width: 30ch; color: #46594e; }
+    #convite { border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+    #convite .guide-intro p { max-width: 42ch; }
+    #convite .guide-intro p + p { margin-top: .8rem; }
+    #convite form { align-self: center; }
+    #convite label { display: block; font-weight: 650; margin-bottom: .45rem; }
+    .invite-fields { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .invite-fields input, .invite-fields button { border-radius: .3rem; font: inherit; padding: .7rem 1rem; }
+    .invite-fields input { flex: 1 1 15rem; min-width: 0; border: 1px solid #79917e; }
+    .invite-fields button { background: var(--green); color: white; border: 0; cursor: pointer; }
+    details { border-top: 1px solid var(--line); }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { padding: 1.1rem .2rem; cursor: pointer; color: var(--green); font-weight: 650; }
+    summary::marker { color: #628369; }
+    details p { margin: 0 .2rem 1rem; }
+    footer { border-top: 1px solid var(--line); font-size: .9rem; color: #495d50; }
+    @media (max-width: 700px) {
+      .hero, .guide { grid-template-columns: 1fr; }
+      .hero { margin-block: 1rem 2rem; }
+      figure { min-height: 0; height: clamp(16rem, 67vw, 26rem); }
+      .guide { gap: 1.5rem; padding-bottom: 2.5rem; }
+      header, nav, footer { gap: .8rem; }
+    }
+  </style>
 </head>
 <body>
-<div id="pagina-colibri">
-<header>Geração Ge · colibri.genge.dev</header>
-<main><article><h1>Colibri</h1>
-<p>Use a câmera do Android para registrar visitas de aves e enviar os vídeos ao Colibri. Para participar do teste, entre com a conta Google que recebeu o convite.</p>
-<a class="download" href="https://github.com/guaxinin101/genge.dev/releases/download/colibri-0.8-f0-pre.1/colibri-teste.apk">Baixar para Android</a>
-<h2>Seu primeiro vídeo</h2>
+  <header>
+    <div class="brand"><a id="empresa" class="brand" href="https://genge.dev/">Gen Ge</a><span aria-hidden="true">/</span>Colibri</div>
+    <nav aria-label="Navegação do projeto"><a href="#guia">Guia de uso</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="intro">
+        <p class="eyebrow">Aplicativo Android em fase de testes</p>
+        <h1 id="titulo">Colibri</h1>
+        <p class="lead">Aponte a câmera para o quintal. Quando o Colibri detecta uma ave, começa a gravar a visita.</p>
+        <div class="links"><a class="download" href="https://github.com/guaxinin101/genge.dev/releases/download/colibri-0.8-f0-pre.1/colibri-teste.apk">Baixar para Android</a><a href="#convite">Quero ajudar a testar</a></div>
+        <p class="note">Você já pode baixar o aplicativo. Quer ajudar a testar o envio dos vídeos? Peça um convite para usar essa função no seu Android.</p>
+      </div>
+      <figure>
+        <img src="https://genge.dev/colibri/beija-flor.webp" alt="Beija-flor verde com penas violetas no pescoço, pousado em um galho">
+        <figcaption lang="la">Colibri coruscans</figcaption>
+      </figure>
+    </section>
+    <section class="guide" id="convite" aria-labelledby="titulo-convite">
+      <div class="guide-intro">
+        <h2 id="titulo-convite">Participe dos testes</h2>
+        <p>Ao registrar as visitas das aves e enviar os clipes, você ajuda a verificar se o Colibri funciona bem no seu aparelho. Se algo falhar, conte pra gente pelo WhatsApp.</p>
+        <p>Para participar, informe o e-mail da conta Google que vai usar no aplicativo e envie o pedido pelo WhatsApp.</p>
+      </div>
+      <form id="pedido" action="https://wa.me/5516981537772" method="get">
+        <label for="email-convite">E-mail da sua conta Google</label>
+        <div class="invite-fields">
+          <input id="email-convite" name="text" type="email" autocomplete="email" required>
+          <button type="submit">Continuar no WhatsApp</button>
+        </div>
+      </form>
+    </section>
+    <section class="guide" id="guia" aria-labelledby="primeiro-video">
+      <div class="guide-intro">
+        <p class="eyebrow">Guia de uso</p>
+        <h2 id="primeiro-video">Seu primeiro vídeo</h2>
+        <p>Da instalação ao recibo da captura, acompanhe cada etapa no celular.</p>
+      </div>
+      <div>
 <details><summary>Instalar o aplicativo</summary><p>Abra o APK nos downloads do Android. Se o sistema pedir permissão, autorize a instalação pelo navegador ou gerenciador de arquivos usado para abri-lo. Toque em <strong>Instalar</strong> e abra o Colibri.</p></details>
 <details><summary>Entrar com a conta convidada</summary><p>Com a internet conectada, abra <strong>Conta e dispositivo</strong>, escolha a conta Google convidada e confirme seu nome de exibição. Se aparecer o aviso de conta sem convite, toque em <strong>Trocar conta</strong>. O endereço do servidor já vem configurado.</p></details>
 <details><summary>Monitorar aves para enviar o primeiro vídeo</summary><p>Na tela inicial, toque em <strong>Ativar câmera</strong> e permita o acesso à câmera. Enquadre um local visitado por aves, toque em <strong>Monitorar aves</strong> e mantenha o aplicativo aberto. A gravação começa quando o monitor detecta uma ave.</p><p>Aguarde o fim do clipe e mantenha a conexão com a internet para o envio automático.</p></details>
 <details><summary>Conferir se a captura chegou</summary><p>Quando o clipe terminar, toque em <strong>Parar monitoramento</strong> e abra <strong>Fila local</strong>. Localize a captura pelo horário. <strong>Aguardando envio</strong> indica que o envio está pendente. <strong>Recebido · aguardando validação</strong> confirma que o servidor recebeu o vídeo.</p><p>Se aparecer <strong>Expirado para envio</strong>, confira a conexão e volte a monitorar aves para registrar outra visita. A janela de envio do teste é de cinco minutos após o fim do clipe.</p></details>
 <details><summary>Posso experimentar a câmera antes?</summary><p>Sim. Use <strong>Gravar ensaio</strong> para fazer uma gravação manual. Esse vídeo fica somente no aparelho. Quando quiser testar o envio, use <strong>Monitorar aves</strong>.</p></details>
-</article></main></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Colibri · Um projeto da Gen Ge</span>
+    <small>Foto de <a href="https://commons.wikimedia.org/wiki/File:Colibri_coruscans.jpg">The Lilac Breasted Roller</a> · recorte · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small>
+  </footer>
+  <script>
+    document.getElementById('pedido').addEventListener('formdata', ({ formData }) => {
+      const email = formData.get('text');
+      formData.set('text', `Olá! Quero ajudar a testar o Colibri no meu Android. Podem liberar o envio de vídeos para a minha conta? Minha conta Google é ${email}`);
+    });
+
+    if (!['genge.dev', 'colibri.genge.dev', 'www.genge.dev'].includes(location.hostname)) {
+      document.getElementById('empresa').href = '/';
+    }
+  </script>
 </body>
 </html>

@@ -2,10 +2,15 @@
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname !== '/') return new Response('Página não encontrada', { status: 404 });
+    const paths = new Map([
+      ['/', 'https://genge.dev/colibri/'],
+      ['/beija-flor.webp', 'https://genge.dev/colibri/beija-flor.webp'],
+    ]);
+    const target = paths.get(url.pathname);
+    if (!target) return new Response('Página não encontrada', { status: 404 });
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
-    return fetch('https://genge.dev/colibri/', { method: request.method });
+    return fetch(target, { method: request.method });
   },
 };
