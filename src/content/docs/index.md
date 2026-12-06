@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Welcome to Genge Docs
 description: Documentation and guides by Genge
 ---

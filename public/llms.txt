@@ -1,0 +1,3 @@
+# Genge
+
+- [Central de ajuda](https://genge.dev/ajuda/llms.txt): guias oficiais de instalação, convites e atendimento do Colibri.

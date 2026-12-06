@@ -5,14 +5,16 @@ export default defineConfig({
   site: 'https://genge.dev',
   integrations: [
     starlight({
-      title: 'Genge Docs',
+      title: 'Genge · Central de ajuda',
+      defaultLocale: 'root',
+      locales: { root: { label: 'Português', lang: 'pt-BR' } },
       social: {
         github: 'https://github.com/guaxinin101',
       },
       sidebar: [
         {
-          label: 'Getting Started',
-          autogenerate: { directory: '.' },
+          label: 'Central de ajuda',
+          autogenerate: { directory: 'ajuda' },
         },
       ],
       customCss: [],
