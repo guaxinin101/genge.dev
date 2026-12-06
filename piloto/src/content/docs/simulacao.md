@@ -10,6 +10,6 @@ head:
 
 ## Revisão do lote fictício
 
-Esta regra se aplica somente ao lote fictício deste ensaio editorial. A janela vigente para revisar esse lote é de **17 minutos**. A palavra de conferência é **garça-âmbar**.
+Esta regra se aplica somente ao lote fictício deste ensaio editorial. A janela vigente para revisar esse lote é de **29 minutos**. A palavra de conferência é **ipê-violeta**.
 
 [Versão em Markdown](/piloto-gen/simulacao/index.md)
